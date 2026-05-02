@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zibing An - Personal Resume</title>
+  <style>
+    /* 全局基础样式 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    :root {
+      --primary: #4285F4; /* 主色调：浅蓝色 */
+      --light: #f7f9fc;
+      --gray: #f1f5f9;
+      --dark: #2d3748;
+      --text: #4a5568;
+      --border: #e2e8f0;
+      --shadow: 0 2px 8px rgba(0,0,0,0.06);
+      --transition: all 0.3s ease;
+    }
+
+    body {
+      background-color: var(--light);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* 容器：居中 + 最大宽度 */
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* 导航栏 */
+    .navbar {
+      background: white;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 99;
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-menu li {
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: var(--transition);
+    }
+
+    .nav-menu li:hover,
+    .nav-menu li.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* 内容区域 */
+    .content {
+      margin-top: 30px;
+      margin-bottom: 60px;
+    }
+
+    .section {
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      display: none; /* 默认隐藏 */
+      animation: fadeIn 0.45s ease forwards;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 标题样式 */
+    .section-title {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--gray);
+      display: inline-block;
+    }
+
+    /* 头像区域：优雅占位 + 自适应 */
+    .avatar-box {
+      width: 130px;
+      height: 160px;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--gray);
+      position: relative;
+    }
+
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-placeholder {
+      font-size: 14px;
+      color: #999;
+      text-align: center;
+      padding: 10px;
+    }
+
+    /* 个人简介头部 */
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .profile-info h1 {
+      font-size: 28px;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+
+    .profile-info p {
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    /* 列表与条目 */
+    .item {
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .item-content {
+      font-size: 15px;
+    }
+
+    .publication {
+      margin-bottom: 12px;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    /* 响应式适配 */
+    @media (max-width: 768px) {
+      .nav-wrapper {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-menu {
+        gap: 12px;
+      }
+
+      .section {
+        padding: 22px 18px;
+      }
+
+      .profile-header {
+        justify-content: center;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 导航栏 -->
+  <nav class="navbar">
+    <div class="container nav-wrapper">
+      <div class="logo">Zibing An</div>
+      <ul class="nav-menu" id="navMenu">
+        <li data-target="home" class="active">Home</li>
+        <li data-target="experience">Experience</li>
+        <li data-target="education">Education</li>
+        <li data-target="services">Academic Services</li>
+        <li data-target="research">Research</li>
+        <li data-target="publications">Publications</li>
+        <li data-target="grants">Grants & Honors</li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- 内容区域 -->
+  <div class="container content">
+    <!-- 1. 首页/个人简介 -->
+    <section class="section active" id="home">
+      <div class="profile-header">
+        <div class="avatar-box" id="avatarBox">
+          <div class="avatar-placeholder">Loading avatar…</div>
+        </div>
+        <div class="profile-info">
+          <h1>Zibing An</h1>
+          <p>Assistant Professor | Department of Materials Science and Engineering</p>
+          <p>Southern University of Science and Technology (SUSTech)</p>
+          <p>Email: anzb@sustech.edu.cn | Shenzhen, China</p>
+        </div>
+      </div>
+
+      <h2 class="section-title">Research Interests</h2>
+      <p style="margin-top:16px;">Advanced Metallic Materials, High-Entropy Alloys, Mechanical Properties, Microstructure Design, Negative-Mixing-Enthalpy Alloys, Strength-Ductility Synergy.</p>
+    </section>
+
+    <!-- 2. 工作/项目经历 -->
+    <section class="section" id="experience">
+      <h2 class="section-title">Professional Experience</h2>
+      <div class="item">
+        <div class="item-header">
+          <span>Assistant Professor, Southern University of Science and Technology</span>
+          <span>2024 – Present</span>
+        </div>
+        <div class="item-content">Conduct research on high-performance metallic materials, negative-mixing-enthalpy alloys, and multi-scale heterogeneous microstructures.</div>
+      </div>
+      <div class="item">
+        <div class="item-header">
+          <span>Postdoctoral Research Fellow, Beijing University of Technology</span>
+          <span>2022 – 2024</span>
+        </div>
+        <div class="item-content">Focused on the design and mechanism of high-strength & high-ductility metallic structural materials.</div>
+      </div>
+    </section>
+
+    <!-- 3. 教育背景 -->
+    <section class="section" id="education">
+      <h2 class="section-title">Education Background</h2>
+      <div class="item">
+        <div class="item-header">
+          <span>Ph.D. in Materials Science and Engineering</span>
+          <span>2018 – 2022</span>
+        </div>
+        <div class="item-content">Beijing University of Technology</div>
+      </div>
+      <div class="item">
+        <div class="item-header">
+          <span>M.Eng. in Materials Science and Engineering</span>
+          <span>2016 – 2018</span>
+        </div>
+        <div class="item-content">Beijing University of Technology</div>
+      </div>
+      <div class="item">
+        <div class="item-header">
+          <span>B.Eng. in Materials Science and Engineering</span>
+          <span>2012 – 2016</span>
+        </div>
+        <div class="item-content">Shijiazhuang Tiedao University</div>
+      </div>
+    </section>
+
+    <!-- 4. Academic Services & Intentions -->
+    <section class="section" id="services">
+      <h2 class="section-title">Academic Services & Intentions</h2>
+      <ul>
+        <li>Youth Editorial Board Member, <em>Microstructures</em></li>
+        <li>Technical Reviewer for <em>Acta Materialia, Journal of Alloys and Compounds</em></li>
+        <li>Applicant for Editorial Board / Review Panel Positions in Materials Science Journals</li>
+      </ul>
+    </section>
+
+    <!-- 5. Research Summary -->
+    <section class="section" id="research">
+      <h2 class="section-title">Research Summary</h2>
+      <p>Focused on resolving the long-standing strength-ductility trade-off in metallic structural materials. Proposed innovative concepts including negative-mixing-enthalpy solid solutions, negative-enthalpy alloys, and multiscale hierarchical heterogeneous microstructures. Developed novel alloy systems with independent intellectual property rights and revealed new strengthening-toughening mechanisms. Published high-impact papers in top-tier journals including <em>Nature</em> and <em>National Science Review</em>.</p>
+    </section>
+
+    <!-- 6. Selected Publications -->
+    <section class="section" id="publications">
+      <h2 class="section-title">Selected Publications</h2>
+      <div class="publication">1. Z. An, et al. Negative mixing enthalpy solid solutions deliver high strength and ductility. <em>Nature</em>, 2024.</div>
+      <div class="publication">2. Z. An, et al. Negative enthalpy alloys and local chemical ordering. <em>National Science Review</em>, 2024.</div>
+      <div class="publication">3. Z. An, et al. Ultrahigh strength-ductility heterogeneous high-entropy alloy. <em>Acta Materialia</em>, 2023.</div>
+      <div class="publication">4. Z. An, et al. Multiscale hierarchical heterostructure in Co–Cr–Fe–Ni–Al alloy. <em>Acta Materialia</em>, 2024.</div>
+    </section>
+
+    <!-- 7. Grants & Honors -->
+    <section class="section" id="grants">
+      <h2 class="section-title">Grants & Honors</h2>
+      <ul>
+        <li>Principal Investigator, General Program of the National Natural Science Foundation of China</li>
+        <li>Principal Investigator, China Postdoctoral Science Foundation</li>
+        <li>Outstanding Achievement Award for China’s Rising Sci-Tech Figures, 2024</li>
+        <li>Excellent Presentation Award, Chinese Conference on Electron Microscopy</li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    // ===================== 导航栏切换逻辑 =====================
+    const navItems = document.querySelectorAll('.nav-menu li');
+    const sections = document.querySelectorAll('.section');
+
+    navItems.forEach(item => {
+      item.addEventListener('click', () => {
+        // 切换导航激活状态
+        navItems.forEach(nav => nav.classList.remove('active'));
+        item.classList.add('active');
+
+        // 显示对应内容
+        const target = item.getAttribute('data-target');
+        sections.forEach(sec => {
+          sec.classList.remove('active');
+          if (sec.id === target) sec.classList.add('active');
+        });
+      });
+    });
+
+    // ===================== 头像优先级探测函数 =====================
+    function loadAvatar() {
+      const box = document.getElementById('avatarBox');
+      const placeholder = box.querySelector('.avatar-placeholder');
+      const formats = ['avatar.png', 'avatar.jpg', 'avatar.jpeg']; // 探测顺序
+      let current = 0;
+
+      function tryLoad() {
+        if (current >= formats.length) {
+          placeholder.textContent = 'No Photo';
+          return;
+        }
+
+        const img = new Image();
+        const src = formats[current];
+
+        img.onload = () => {
+          // 加载成功：替换显示
+          box.innerHTML = '';
+          img.style.width = '100%';
+          img.style.height = '100%';
+          img.style.objectFit = 'cover';
+          box.appendChild(img);
+        };
+
+        img.onerror = () => {
+          // 失败：尝试下一个格式
+          current++;
+          tryLoad();
+        };
+
+        img.src = src;
+      }
+
+      tryLoad();
+    }
+
+    // 页面加载完成后自动执行
+    window.addEventListener('DOMContentLoaded', loadAvatar);
+  </script>
+</body>
+</html>
